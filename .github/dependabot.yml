@@ -9,9 +9,29 @@ updates:
       prefix: ci
 
   # Base images in the Dockerfile: python for the render stage, nginx to serve.
+    groups:
+      routine:
+        update-types:
+          - minor
+          - patch
+      security:
+        applies-to: security-updates
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
     commit-message:
       prefix: docker
+    groups:
+      routine:
+        update-types:
+          - minor
+          - patch
+      security:
+        applies-to: security-updates
+        update-types:
+          - minor
+          - patch
